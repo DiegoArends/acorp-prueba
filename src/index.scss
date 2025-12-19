@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'OPTIAurora-BoldCondensed';
+  src: url('./fonts/OPTIAurora-BoldCondensed/OPTIAurora-BoldCondensed.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+// Estilos globales
+body {
+  margin: 0;
+  font-family: 'OPTIAurora-BoldCondensed', sans-serif; /* Aplicar la fuente a todo el cuerpo como fallback */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fefae2;
+}

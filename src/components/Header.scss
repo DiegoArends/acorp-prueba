@@ -1,0 +1,98 @@
+@import '../../src/styles/_variables.scss';
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  min-height: 3rem;
+  position: relative;
+  background-color: #fff5ba;
+  color: $header-text-color;
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+  max-width: 62rem;
+  margin-left: auto;
+  margin-right: auto;
+
+  .logo {
+    position: absolute;
+    top: -1rem;
+    left: 0rem;
+    z-index: 10;
+
+    .logo-background {
+      padding: 10px 20px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    img {
+      height: 6rem;
+    }
+  }
+
+  .nav-menu {
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      padding-left: 15rem;
+
+      li {
+        margin: 0 1rem;
+
+        a {
+          background-color: #6b8042;
+          color: #ffe687;
+          text-decoration: none;
+          font-weight: bold;
+          padding: 0.2rem 1rem;
+          border-radius: 20px;
+          font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+          transition: background-color 0.3s ease;
+
+          &:hover {
+            background-color: darken(#6b8042, 10%);
+          }
+        }
+      }
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .contact-button {
+      background-color: $primary-color;
+      color: #ffe687;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
+    }
+
+    .hamburger-icon {
+      height: 24px;
+      width: 24px;
+      vertical-align: middle;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-menu ul {
+      display: none;
+    }
+  }
+}

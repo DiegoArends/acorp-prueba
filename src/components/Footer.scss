@@ -1,0 +1,191 @@
+@import '../../src/styles/_variables.scss';
+
+body {
+  overflow-x: hidden;
+}
+
+.footer-container {
+  background-color: #0d2006;
+  color: white;
+  padding: 1rem 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+
+  .footer-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .footer-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    .footer-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+
+      li a {
+        background-color: #6b8042;
+        color: #ffe687;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 0.4rem 1.2rem;
+        border-radius: 20px;
+        font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: darken(#6b8042, 10%);
+        }
+      }
+    }
+  }
+
+  .logo-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      height: 8rem;
+      max-width: 100%;
+      object-fit: contain;
+
+    }
+  }
+
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: left;
+    gap: 0.5rem;
+
+    .our-socials {
+      font-weight: bold;
+      font-size: 2.5rem;
+      font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+      margin-bottom: 0.2rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 0.5rem;
+
+      img {
+        height: 24px;
+        filter: brightness(0) invert(1);
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    .contact-button {
+      background-color: $primary-color;
+      color: #ffe687;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.95rem;
+      font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+      max-width: 100%;
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
+    }
+  }
+
+  /* ---------------------------------------------------- */
+  /* --- DESKTOP (Mayor o igual a 769px) --- */
+  /* Centrado del logo usando Grid */
+  @media (min-width: 769px) {
+    .footer-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr; /* Izquierda | Logo (ancho automático) | Derecha */
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-left {
+        justify-self: start;
+    }
+
+    .logo-footer {
+        justify-self: center;
+    }
+
+    .footer-right {
+        justify-self: end;
+    }
+  }
+
+
+  /* ---------------------------------------------------- */
+  /* --- RESPONSIVE (Máximo 768px) --- */
+  /* Reordenamiento del contenido usando 'order' */
+  @media (max-width: 768px) {
+    .footer-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      display: flex;
+    }
+
+    /* 1. Logo (primero) */
+    .logo-footer {
+        order: -1;
+    }
+
+    /* 2. Navegación / Botones (segundo) */
+    .footer-left {
+        order: 0;
+    }
+
+    /* 3. Sociales y Contacto (tercero / último) */
+    .footer-right {
+        order: 1;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-nav ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .our-socials {
+      font-size: 2rem;
+    }
+
+    .contact-button {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+}

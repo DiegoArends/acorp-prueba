@@ -1,0 +1,200 @@
+@import '../../src/styles/_variables.scss';
+
+.menu-section {
+  padding: 2rem;
+  text-align: center;
+
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 1080px;
+    margin: 0 auto 2rem;
+    text-align: left;
+    flex-wrap: wrap;
+
+    .menu-text {
+      flex: 1 1 60%;
+
+      h2 {
+        color: $primary-color;
+        font-size: 3rem;
+        margin: 0;
+        font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+      }
+
+      p {
+        color: $text-color;
+        font-size: 0.95rem;
+        margin-top: 1rem;
+        line-height: 1.6;
+      }
+    }
+
+    .menu-button-block {
+      flex: 1 1 30%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+
+      .get-our-services {
+        color: $secondary-color;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .watch-all-menu-button {
+        background-color: $secondary-color;
+        color: white;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1rem;
+
+        &:hover {
+          background-color: darken($secondary-color, 10%);
+        }
+      }
+    }
+  }
+
+  .menu-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .arrow-button {
+      background-color: #ffe7873b;
+      color: #6b8042;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: darken(#ffe687, 10%);
+      }
+
+      &.left {
+        margin-right: 1rem;
+        font-weight: bold;
+        font-size: 1.8rem;
+      }
+
+      &.right {
+        margin-left: 1rem;
+        font-weight: bold;
+        font-size: 1.8rem;
+      }
+    }
+
+    .menu-cards-container {
+      display: flex;
+      gap: 2rem;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 1080px;
+      padding: 1rem 0;
+
+      .menu-card {
+        flex: 0 0 30%;
+        min-width: 280px;
+        background-color: #fff5ba59;
+        border-radius: 12px;
+        padding: 0.2rem;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        text-align: left;
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: translateY(-5px);
+        }
+
+        img {
+          width: 100%;
+          height: 280px;
+          object-fit: cover;
+          border-radius: 10%;
+        }
+
+        .special-of-the-day {
+          color: #6b8042;
+          font-weight: bold;
+          font-size: 1.6rem;
+          margin-top: 1rem;
+          font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+          text-align: center;
+        }
+
+        .click-for-more {
+          color: $text-color;
+          font-size: 0.9rem;
+          margin: 0.5rem 1rem;
+        }
+
+        .see-button {
+          background-color: $primary-color;
+          color: white;
+          border: none;
+          padding: 0.4rem 1.2rem;
+          border-radius: 50px;
+          cursor: pointer;
+          font-weight: bold;
+          font-size: 0.95rem;
+          font-family: 'OPTIAurora-BoldCondensed', sans-serif;
+          margin: 0 1rem 0.6rem auto;
+          display: block;
+
+          &:hover {
+            background-color: darken($primary-color, 10%);
+          }
+        }
+      }
+    }
+  }
+
+  /* ✅ Responsive */
+  @media (max-width: 768px) {
+    .menu-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .menu-button-block {
+        align-items: flex-start;
+        margin-top: 1rem;
+      }
+    }
+
+    .menu-carousel {
+      flex-direction: column;
+
+      .arrow-button {
+        display: none;
+        /* ocultamos flechas en mobile */
+      }
+
+      .menu-cards-container {
+        overflow-x: auto;
+        /* swipe en mobile */
+        padding: 0;
+      }
+
+      .menu-card {
+        width: 260px;
+      }
+    }
+  }
+}
